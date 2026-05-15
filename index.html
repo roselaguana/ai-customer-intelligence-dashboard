@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CX Intelligence Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          boxShadow: {
+            glow: '0 0 24px rgba(99, 102, 241, 0.35), 0 0 48px rgba(99, 102, 241, 0.12)',
+            'glow-hover': '0 0 32px rgba(99, 102, 241, 0.5), 0 0 64px rgba(99, 102, 241, 0.2)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    textarea::placeholder { color: #71717a; }
+  </style>
+</head>
+<body class="min-h-full bg-zinc-950 text-zinc-100 antialiased">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-600/10 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-indigo-500/5 blur-3xl"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <!-- Header -->
+    <header class="mb-10 border-b border-zinc-800/80 pb-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600/20 ring-1 ring-indigo-500/30">
+          <svg class="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+            CX Intelligence Hub
+          </h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Input section -->
+    <section class="mb-10">
+      <label for="logs" class="mb-2 block text-sm font-medium text-zinc-300">
+        Paste Discord/Reddit Logs Here
+      </label>
+      <textarea
+        id="logs"
+        name="logs"
+        rows="10"
+        placeholder="Paste raw chat logs, thread exports, or support snippets…"
+        class="w-full resize-y rounded-xl border border-zinc-700/80 bg-zinc-900/80 px-4 py-3 text-sm text-zinc-100 shadow-inner shadow-black/20 outline-none transition focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/25"
+      ></textarea>
+
+      <div class="mt-5 flex flex-col items-end gap-2">
+        <p id="triage-status" class="w-full text-right text-sm text-amber-400/90" aria-live="polite">
+          Paste logs above, then click Run AI Triage.
+        </p>
+        <button
+          type="button"
+          id="run-triage"
+          class="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-indigo-500 hover:shadow-glow-hover focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-zinc-950 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
+        >
+          Run AI Triage
+        </button>
+      </div>
+
+      <div
+        id="file-protocol-warning"
+        class="mt-4 hidden rounded-lg border border-amber-500/40 bg-amber-950/40 px-4 py-3 text-sm text-amber-200"
+        role="alert"
+      ></div>
+    </section>
+
+    <!-- Triage cards -->
+    <section class="grid gap-5 sm:grid-cols-3">
+      <article class="flex min-h-[220px] flex-col rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 shadow-lg shadow-black/20">
+        <div class="mb-3 flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-red-500/90 ring-2 ring-red-500/30"></span>
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-zinc-300">
+            Critical Bugs
+          </h2>
+        </div>
+        <ul id="card-critical" class="flex-1 space-y-2 overflow-y-auto rounded-lg border border-dashed border-zinc-700/60 bg-zinc-950/40 p-3 text-sm text-zinc-300"></ul>
+      </article>
+
+      <article class="flex min-h-[220px] flex-col rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 shadow-lg shadow-black/20">
+        <div class="mb-3 flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-indigo-400 ring-2 ring-indigo-500/30"></span>
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-zinc-300">
+            Feature Requests
+          </h2>
+        </div>
+        <ul id="card-features" class="flex-1 space-y-2 overflow-y-auto rounded-lg border border-dashed border-zinc-700/60 bg-zinc-950/40 p-3 text-sm text-zinc-300"></ul>
+      </article>
+
+      <article class="flex min-h-[220px] flex-col rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 shadow-lg shadow-black/20">
+        <div class="mb-3 flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-emerald-500/30"></span>
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-zinc-300">
+            Customer Praise
+          </h2>
+        </div>
+        <ul id="card-praise" class="flex-1 space-y-2 overflow-y-auto rounded-lg border border-dashed border-zinc-700/60 bg-zinc-950/40 p-3 text-sm text-zinc-300"></ul>
+      </article>
+    </section>
+
+    <footer class="mt-8 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
+      <p id="copy-feedback" class="min-h-5 text-sm text-zinc-500" aria-live="polite"></p>
+      <button
+        type="button"
+        id="copy-summary"
+        disabled
+        class="rounded-lg border border-zinc-700 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-indigo-500/50 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        Copy Summary
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const logsInput = document.getElementById('logs');
+      const runBtn = document.getElementById('run-triage');
+      const copyBtn = document.getElementById('copy-summary');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const triageStatus = document.getElementById('triage-status');
+      const fileWarning = document.getElementById('file-protocol-warning');
+
+      const cards = {
+        critical: document.getElementById('card-critical'),
+        features: document.getElementById('card-features'),
+        praise: document.getElementById('card-praise'),
+      };
+
+      if (!logsInput || !runBtn || !copyBtn || !triageStatus) {
+        console.error('CX Hub: missing required elements. Hard-refresh the page (Cmd+Shift+R).');
+        return;
+      }
+
+      let lastSummary = '';
+
+      if (location.protocol === 'file:') {
+        fileWarning.classList.remove('hidden');
+        fileWarning.innerHTML =
+          '<strong>Opened as a local file.</strong> Your folder name contains a colon ' +
+          '(<code>2025:2026</code>), which can break Chrome. ' +
+          'Use a hard refresh (<kbd>Cmd+Shift+R</kbd>) or run a local server: ' +
+          '<code>python3 -m http.server 8765</code> then open ' +
+          '<code>http://localhost:8765</code>';
+      }
+
+      function setStatus(message, tone) {
+        triageStatus.textContent = message;
+        triageStatus.className =
+          'w-full text-right text-sm ' +
+          (tone === 'error'
+            ? 'text-red-400'
+            : tone === 'success'
+              ? 'text-emerald-400'
+              : 'text-amber-400/90');
+      }
+
+      function parseMessages(raw) {
+        return raw
+          .split(/\n+/)
+          .map(function (line) { return line.trim(); })
+          .filter(Boolean);
+      }
+
+      function classifyMessage(message) {
+        var lower = message.toLowerCase();
+        if (lower.indexOf('bug') !== -1 || lower.indexOf('broken') !== -1) return 'critical';
+        if (lower.indexOf('suggest') !== -1 || lower.indexOf('would be cool') !== -1) return 'features';
+        return 'praise';
+      }
+
+      function triageMessages(messages) {
+        var result = { critical: [], features: [], praise: [] };
+        for (var i = 0; i < messages.length; i++) {
+          result[classifyMessage(messages[i])].push(messages[i]);
+        }
+        return result;
+      }
+
+      function buildSummary(triaged) {
+        var lines = ['CX Intelligence Hub - Triage Summary', ''];
+        var sections = [
+          ['Critical Bugs', triaged.critical],
+          ['Feature Requests', triaged.features],
+          ['Customer Praise', triaged.praise],
+        ];
+
+        for (var s = 0; s < sections.length; s++) {
+          var title = sections[s][0];
+          var items = sections[s][1];
+          lines.push(title + ' (' + items.length + '):');
+          if (items.length === 0) {
+            lines.push('  (none)');
+          } else {
+            for (var j = 0; j < items.length; j++) {
+              lines.push('  - ' + items[j]);
+            }
+          }
+          lines.push('');
+        }
+
+        return lines.join('\n').trim();
+      }
+
+      function renderCard(listEl, items, emptyHint) {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        if (items.length === 0) {
+          var empty = document.createElement('li');
+          empty.className = 'text-xs italic text-zinc-600';
+          empty.textContent = emptyHint;
+          listEl.appendChild(empty);
+          return;
+        }
+        for (var i = 0; i < items.length; i++) {
+          var li = document.createElement('li');
+          li.className = 'rounded-md border border-zinc-800/80 bg-zinc-900/60 px-2.5 py-2 leading-snug';
+          li.textContent = items[i];
+          listEl.appendChild(li);
+        }
+      }
+
+      function renderResults(triaged) {
+        renderCard(cards.critical, triaged.critical, 'No critical bugs found.');
+        renderCard(cards.features, triaged.features, 'No feature requests found.');
+        renderCard(cards.praise, triaged.praise, 'No praise messages found.');
+      }
+
+      function mockAI(messages) {
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            resolve(triageMessages(messages));
+          }, 1500);
+        });
+      }
+
+      function runTriage() {
+        var raw = logsInput.value.trim();
+        copyFeedback.textContent = '';
+
+        if (!raw) {
+          setStatus('Paste some logs in the box above first.', 'error');
+          return;
+        }
+
+        var messages = parseMessages(raw);
+        var defaultLabel = 'Run AI Triage';
+
+        runBtn.disabled = true;
+        copyBtn.disabled = true;
+        runBtn.textContent = 'Analyzing...';
+        setStatus('Sorting ' + messages.length + ' message(s)...', 'neutral');
+
+        renderCard(cards.critical, [], 'Analyzing...');
+        renderCard(cards.features, [], 'Analyzing...');
+        renderCard(cards.praise, [], 'Analyzing...');
+
+        mockAI(messages).then(function (triaged) {
+          renderResults(triaged);
+          lastSummary = buildSummary(triaged);
+          runBtn.disabled = false;
+          copyBtn.disabled = false;
+          runBtn.textContent = defaultLabel;
+          setStatus('Done! ' + messages.length + ' message(s) sorted. Use Copy Summary below.', 'success');
+        });
+      }
+
+      function copySummary() {
+        if (!lastSummary) {
+          setStatus('Run triage first, then copy.', 'error');
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(function () {
+            copyFeedback.textContent = 'Summary copied to clipboard.';
+          }).catch(function () {
+            copyFeedback.textContent = 'Could not copy - try selecting the text manually.';
+          });
+        } else {
+          copyFeedback.textContent = 'Clipboard not available for local files.';
+        }
+      }
+
+      runBtn.addEventListener('click', runTriage);
+      copyBtn.addEventListener('click', copySummary);
+    });
+  </script>
+</body>
+</html>
