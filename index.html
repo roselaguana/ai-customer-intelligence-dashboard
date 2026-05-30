@@ -46,6 +46,109 @@
       </div>
     </header>
 
+    <!-- Demo Data Generator -->
+    <section class="mb-10 rounded-xl border border-zinc-800 bg-zinc-900/50 shadow-lg shadow-black/20">
+      <button
+        type="button"
+        id="demo-toggle"
+        class="flex w-full items-center justify-between rounded-xl px-5 py-4 text-left transition hover:bg-zinc-800/40 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+      >
+        <div class="flex items-center gap-3">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 ring-1 ring-amber-500/30">
+            <svg class="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-zinc-200">Demo Data Generator</h2>
+            <p class="text-xs text-zinc-500">Generate sample community logs to try the dashboard</p>
+          </div>
+        </div>
+        <svg id="demo-chevron" class="h-5 w-5 text-zinc-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="demo-panel" class="hidden border-t border-zinc-800/80 px-5 pb-5 pt-4">
+        <!-- Scenario selector -->
+        <div class="mb-4">
+          <label class="mb-2 block text-xs font-medium uppercase tracking-wide text-zinc-400">Community Scenario</label>
+          <div class="flex flex-wrap gap-2" id="scenario-buttons">
+            <button type="button" data-scenario="discord-gaming" class="scenario-btn active rounded-lg border border-indigo-500/50 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-300 transition hover:bg-indigo-500/20">
+              Discord: Gaming Community
+            </button>
+            <button type="button" data-scenario="reddit-saas" class="scenario-btn rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-300">
+              Reddit: SaaS Product
+            </button>
+            <button type="button" data-scenario="discord-dev" class="scenario-btn rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-300">
+              Discord: Developer Tools
+            </button>
+            <button type="button" data-scenario="support-tickets" class="scenario-btn rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-300">
+              Support Tickets
+            </button>
+            <button type="button" data-scenario="mixed" class="scenario-btn rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-300">
+              Mixed (All Sources)
+            </button>
+          </div>
+        </div>
+
+        <!-- Message count slider -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between">
+            <label for="msg-count" class="text-xs font-medium uppercase tracking-wide text-zinc-400">Number of Messages</label>
+            <span id="msg-count-display" class="text-sm font-semibold text-indigo-400">10</span>
+          </div>
+          <input
+            type="range"
+            id="msg-count"
+            min="5"
+            max="30"
+            value="10"
+            step="1"
+            class="mt-2 w-full accent-indigo-500"
+          />
+          <div class="mt-1 flex justify-between text-xs text-zinc-600">
+            <span>5</span>
+            <span>30</span>
+          </div>
+        </div>
+
+        <!-- Preview area -->
+        <div id="demo-preview-wrapper" class="mb-4 hidden">
+          <label class="mb-2 block text-xs font-medium uppercase tracking-wide text-zinc-400">Preview</label>
+          <div id="demo-preview" class="max-h-48 overflow-y-auto rounded-lg border border-zinc-700/60 bg-zinc-950/60 p-3 text-xs leading-relaxed text-zinc-400"></div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            id="generate-demo"
+            class="rounded-lg bg-amber-600 px-5 py-2 text-sm font-semibold text-white shadow transition hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-zinc-950 active:scale-[0.98]"
+          >
+            Generate Data
+          </button>
+          <button
+            type="button"
+            id="load-demo"
+            disabled
+            class="rounded-lg border border-zinc-700 bg-zinc-900 px-5 py-2 text-sm font-medium text-zinc-200 transition hover:border-indigo-500/50 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Load into Dashboard
+          </button>
+          <button
+            type="button"
+            id="copy-demo"
+            disabled
+            class="rounded-lg border border-zinc-700 bg-zinc-900 px-5 py-2 text-sm font-medium text-zinc-200 transition hover:border-indigo-500/50 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Copy to Clipboard
+          </button>
+          <p id="demo-feedback" class="ml-auto text-sm text-zinc-500" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Input section -->
     <section class="mb-10">
       <label for="logs" class="mb-2 block text-sm font-medium text-zinc-300">
@@ -297,6 +400,229 @@
 
       runBtn.addEventListener('click', runTriage);
       copyBtn.addEventListener('click', copySummary);
+
+      // --- Demo Data Generator ---
+
+      var demoData = {
+        'discord-gaming': {
+          critical: [
+            '[GamerX#9012] Game crashes every time I open the inventory - this bug is making it unplayable',
+            '[NoobSlayer#3344] The matchmaking is broken since the last update, stuck in infinite queue',
+            '[PixelQueen#5566] Critical bug: my save file got corrupted after the patch, lost 200 hours of progress',
+            '[ShadowBlade#2211] The anti-cheat is broken and flagging legitimate players as hackers',
+            '[DragonLord#7788] Bug report: audio completely cuts out during boss fights on PS5',
+            '[CrystalMage#4455] The tutorial is broken for new players - skips the combat section entirely',
+            '[StormRider#6677] Map rendering bug - half the terrain is invisible on AMD graphics cards',
+            '[FrostByte#8899] Game-breaking bug: can\'t progress past Chapter 3, door won\'t open',
+          ],
+          features: [
+            '[LootKing#1122] I suggest adding a trading system between players in the hub world',
+            '[ArcadeNinja#3456] Would be cool if we could customize our HUD layout',
+            '[SpeedRun#7890] Suggesting a replay system so we can review our best runs',
+            '[CraftMaster#2345] Would be cool if there was a guild bank for sharing resources',
+            '[QuestHunter#6789] I suggest adding daily challenges with exclusive cosmetics',
+            '[BossSlayer#4567] Would be cool to have a practice mode for raid bosses',
+          ],
+          praise: [
+            '[HappyGamer#1234] The new expansion is absolutely incredible, best content drop this year!',
+            '[RetroFan#5678] Just wanted to say the art team did an amazing job on the new biome',
+            '[CoopKing#9101] Love the new co-op missions, played for 8 hours straight with my friends',
+            '[MusicLover#1213] The soundtrack in the new zone is breathtaking, gave me chills',
+            '[ProPlayer#1415] The balance changes are perfect, every class feels viable now',
+            '[CasualFun#1617] Great work on accessibility options, my colorblind friend can finally play comfortably',
+          ],
+        },
+        'reddit-saas': {
+          critical: [
+            'u/frustrated_user: The export to CSV feature is completely broken - just downloads an empty file every time',
+            'u/startup_founder: Bug: SSO login fails with a 500 error for Google Workspace accounts, blocking my whole team',
+            'u/data_analyst: Dashboard data is broken - showing numbers from 3 months ago instead of current data',
+            'u/enterprise_admin: Critical bug: user permissions are broken, viewers can edit and delete content',
+            'u/pm_sarah: The API rate limiter is broken, our integration gets throttled after just 10 requests',
+            'u/devops_mike: Webhook delivery is broken since Tuesday, none of our automations are firing',
+            'u/designer_pro: The drag-and-drop builder is broken on Safari, elements snap to wrong positions',
+          ],
+          features: [
+            'u/workflow_nerd: Would be cool if we could set up recurring reports that auto-email to stakeholders',
+            'u/team_lead: I suggest adding a Slack integration for real-time notifications on status changes',
+            'u/power_user: Suggesting bulk edit support - updating 200 records one by one is painful',
+            'u/analyst_amy: Would be cool to have custom formula fields like spreadsheets',
+            'u/cto_startup: I suggest adding an audit log so we can track who changed what and when',
+            'u/pm_tools: Would be cool if the kanban board supported swimlanes for better organization',
+            'u/remote_worker: Suggesting dark mode - staring at this white screen 10 hours a day is rough',
+          ],
+          praise: [
+            'u/happy_customer: Migrated from Airtable last month and honestly your product is 10x better, great work',
+            'u/small_biz: Your onboarding flow is the smoothest I\'ve ever experienced in a SaaS tool',
+            'u/tech_reviewer: Just published my review - gave you 5 stars, the real-time collaboration is incredible',
+            'u/agency_owner: Love the new template gallery, saved my team hours of setup time',
+            'u/nonprofit_mgr: The free tier is incredibly generous, perfect for our small nonprofit team',
+            'u/solo_founder: Your support team responded in 5 minutes at midnight. That\'s legendary customer service',
+          ],
+        },
+        'discord-dev': {
+          critical: [
+            '[compiler_guru] The LSP extension is broken after the latest VS Code update - no autocomplete at all',
+            '[rust_dev#42] Bug: the CLI crashes with a segfault when parsing large config files (>10MB)',
+            '[backend_sarah] Build is broken on ARM64 Macs, linking errors with the native module',
+            '[open_source_fan] Critical bug in the auth middleware - tokens aren\'t being validated properly',
+            '[devtools_pro] The hot reload is broken, have to restart the dev server after every single change',
+            '[ci_engineer] Build pipeline bug: cache invalidation is broken, stale artifacts are being deployed',
+          ],
+          features: [
+            '[fullstack_dev] I suggest adding TypeScript support for the config file format',
+            '[plugin_author] Would be cool if the plugin API exposed lifecycle hooks for cleanup',
+            '[monorepo_fan] Suggesting workspace-aware dependency resolution like Turborepo',
+            '[perf_nerd] Would be cool to have a built-in profiler for identifying bottlenecks',
+            '[testing_guru] I suggest adding snapshot testing support out of the box',
+            '[cloud_native] Would be cool if there was native Docker compose integration',
+          ],
+          praise: [
+            '[js_enthusiast] Just migrated our entire monorepo and build times went from 12min to 45sec. Incredible.',
+            '[startup_cto] The developer experience is unmatched, best tool I\'ve used in 15 years of coding',
+            '[new_dev#101] As a junior dev, the error messages are so clear and helpful. Thank you!',
+            '[team_lead_dev] Love the new parallel task runner, it\'s a game changer for our CI pipeline',
+            '[oss_contributor] The documentation is phenomenal, every API is well-explained with examples',
+            '[freelancer_pro] Your CLI tool just saved me 3 hours on a client project. Take my money.',
+          ],
+        },
+        'support-tickets': {
+          critical: [
+            'Ticket #4201 (P1): Login page is broken for all users in the EU region since 3am UTC',
+            'Ticket #4215 (P1): Payment processing bug - customers are being double-charged on subscription renewals',
+            'Ticket #4223 (P2): Email notifications are broken, no alerts have gone out in 48 hours',
+            'Ticket #4230 (P1): Mobile app crashes with a bug on launch after updating to iOS 18.2',
+            'Ticket #4241 (P2): Search is broken - returns zero results even for exact match queries',
+            'Ticket #4256 (P1): Data export bug: PDF reports are generating with corrupted formatting',
+            'Ticket #4267 (P2): The file upload feature is broken for files larger than 5MB',
+          ],
+          features: [
+            'Ticket #4205 (Enhancement): Customer suggests adding two-factor authentication via hardware keys',
+            'Ticket #4218 (Enhancement): Would be cool to have a mobile widget for quick task creation',
+            'Ticket #4232 (Enhancement): Suggesting integration with Jira for bi-directional sync',
+            'Ticket #4245 (Enhancement): I suggest adding a customer-facing status page for incidents',
+            'Ticket #4258 (Enhancement): Would be cool if the dashboard supported custom date ranges',
+            'Ticket #4270 (Enhancement): Suggesting a bulk import tool for migrating from competitors',
+          ],
+          praise: [
+            'Ticket #4208 (Feedback): Customer writes: "Your product has transformed how our team works. Absolutely love it."',
+            'Ticket #4222 (Feedback): "The new onboarding wizard is fantastic, had my team set up in under 10 minutes"',
+            'Ticket #4236 (Feedback): "Switched from Zendesk and the improvement in response times has been remarkable"',
+            'Ticket #4249 (Feedback): "Your Q1 update was incredible, every feature we asked for was delivered"',
+            'Ticket #4261 (Feedback): "The AI-powered search is magic, finding answers in seconds instead of hours"',
+            'Ticket #4273 (Feedback): "Best enterprise software purchase we\'ve made this decade. Renewed for 3 years."',
+          ],
+        },
+      };
+
+      demoData['mixed'] = {
+        critical: [].concat(demoData['discord-gaming'].critical.slice(0, 2), demoData['reddit-saas'].critical.slice(0, 2), demoData['discord-dev'].critical.slice(0, 2), demoData['support-tickets'].critical.slice(0, 2)),
+        features: [].concat(demoData['discord-gaming'].features.slice(0, 2), demoData['reddit-saas'].features.slice(0, 2), demoData['discord-dev'].features.slice(0, 1), demoData['support-tickets'].features.slice(0, 1)),
+        praise: [].concat(demoData['discord-gaming'].praise.slice(0, 2), demoData['reddit-saas'].praise.slice(0, 2), demoData['discord-dev'].praise.slice(0, 1), demoData['support-tickets'].praise.slice(0, 1)),
+      };
+
+      var demoToggle = document.getElementById('demo-toggle');
+      var demoPanel = document.getElementById('demo-panel');
+      var demoChevron = document.getElementById('demo-chevron');
+      var scenarioButtons = document.querySelectorAll('.scenario-btn');
+      var msgCountSlider = document.getElementById('msg-count');
+      var msgCountDisplay = document.getElementById('msg-count-display');
+      var generateBtn = document.getElementById('generate-demo');
+      var loadBtn = document.getElementById('load-demo');
+      var copyDemoBtn = document.getElementById('copy-demo');
+      var demoPreview = document.getElementById('demo-preview');
+      var demoPreviewWrapper = document.getElementById('demo-preview-wrapper');
+      var demoFeedback = document.getElementById('demo-feedback');
+
+      var activeScenario = 'discord-gaming';
+      var generatedText = '';
+
+      demoToggle.addEventListener('click', function () {
+        var isHidden = demoPanel.classList.contains('hidden');
+        demoPanel.classList.toggle('hidden');
+        demoChevron.style.transform = isHidden ? 'rotate(180deg)' : '';
+      });
+
+      scenarioButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          scenarioButtons.forEach(function (b) {
+            b.className = 'scenario-btn rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-300';
+          });
+          btn.className = 'scenario-btn active rounded-lg border border-indigo-500/50 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-300 transition hover:bg-indigo-500/20';
+          activeScenario = btn.getAttribute('data-scenario');
+          demoFeedback.textContent = '';
+        });
+      });
+
+      msgCountSlider.addEventListener('input', function () {
+        msgCountDisplay.textContent = msgCountSlider.value;
+      });
+
+      function shuffleArray(arr) {
+        var shuffled = arr.slice();
+        for (var i = shuffled.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var temp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = temp;
+        }
+        return shuffled;
+      }
+
+      function generateDemoData() {
+        var count = parseInt(msgCountSlider.value, 10);
+        var pool = demoData[activeScenario];
+        if (!pool) return;
+
+        var all = [].concat(pool.critical, pool.features, pool.praise);
+        var shuffled = shuffleArray(all);
+        var selected = shuffled.slice(0, Math.min(count, shuffled.length));
+
+        generatedText = selected.join('\n');
+
+        demoPreviewWrapper.classList.remove('hidden');
+        demoPreview.innerHTML = '';
+        for (var i = 0; i < selected.length; i++) {
+          var line = document.createElement('div');
+          line.className = 'border-b border-zinc-800/50 py-1.5 last:border-0';
+          line.textContent = selected[i];
+          demoPreview.appendChild(line);
+        }
+
+        loadBtn.disabled = false;
+        copyDemoBtn.disabled = false;
+        demoFeedback.textContent = selected.length + ' messages generated.';
+        demoFeedback.className = 'ml-auto text-sm text-emerald-400';
+      }
+
+      function loadDemoIntoTextarea() {
+        if (!generatedText) return;
+        logsInput.value = generatedText;
+        logsInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setStatus('Demo data loaded! Click Run AI Triage to analyze.', 'success');
+        demoFeedback.textContent = 'Loaded into dashboard.';
+        demoFeedback.className = 'ml-auto text-sm text-emerald-400';
+      }
+
+      function copyDemoData() {
+        if (!generatedText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(generatedText).then(function () {
+            demoFeedback.textContent = 'Copied to clipboard!';
+            demoFeedback.className = 'ml-auto text-sm text-emerald-400';
+          }).catch(function () {
+            demoFeedback.textContent = 'Could not copy - try selecting the text manually.';
+            demoFeedback.className = 'ml-auto text-sm text-red-400';
+          });
+        } else {
+          demoFeedback.textContent = 'Clipboard not available.';
+          demoFeedback.className = 'ml-auto text-sm text-red-400';
+        }
+      }
+
+      generateBtn.addEventListener('click', generateDemoData);
+      loadBtn.addEventListener('click', loadDemoIntoTextarea);
+      copyDemoBtn.addEventListener('click', copyDemoData);
     });
   </script>
 </body>
