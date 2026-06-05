@@ -2,7 +2,7 @@
 
 ## The Vision
 
-Built as a technical proof-of-concept for the Genspark Customer Experience Lead role. This dashboard demonstrates how to transform unstructured community feedback (Discord/Reddit) into structured product intelligence using AI-native workflows.
+Built as a technical proof-of-concept — evidence of shipping a build end-to-end through a clear problem → solution → approach → what-shipped framework. This dashboard demonstrates how to transform unstructured community feedback (Discord/Reddit) into structured product intelligence using AI-native workflows.
 
 ## Key Features
 
