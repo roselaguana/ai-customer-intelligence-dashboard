@@ -15,3 +15,7 @@ Built as a technical proof-of-concept — evidence of shipping a build end-to-en
 - **Framework:** Tailwind CSS for rapid, responsive UI development.
 - **Logic:** Modular JavaScript designed for easy integration with the Claude/Anthropic API.
 - **Version Control:** Managed via GitHub with clear, feature-based commits.
+
+## License
+
+[MIT](LICENSE).
